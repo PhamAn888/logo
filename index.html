@@ -64,8 +64,19 @@
 
     .main-mark {
       filter:
-        drop-shadow(0 15px 24px rgba(0, 0, 0, .55))
-        drop-shadow(0 0 16px rgba(0, 132, 255, .55));
+        drop-shadow(0 18px 28px rgba(0, 0, 0, .62))
+        drop-shadow(0 0 18px rgba(0, 132, 255, .62));
+    }
+
+    .orbit-slow {
+      animation: spin 34s linear infinite reverse;
+      transform-origin: 500px 505px;
+    }
+
+    .logo:hover .main-mark {
+      filter:
+        drop-shadow(0 20px 30px rgba(0, 0, 0, .68))
+        drop-shadow(0 0 25px rgba(24, 164, 255, .8));
     }
 
     @keyframes pulse {
@@ -100,15 +111,30 @@
 
         <linearGradient id="silver" x1="15%" y1="0%" x2="85%" y2="100%">
           <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="38%" stop-color="#eef3fb" />
-          <stop offset="64%" stop-color="#aab3c2" />
+          <stop offset="22%" stop-color="#d8e2f1" />
+          <stop offset="46%" stop-color="#ffffff" />
+          <stop offset="70%" stop-color="#8996aa" />
+          <stop offset="86%" stop-color="#edf4ff" />
           <stop offset="100%" stop-color="#ffffff" />
         </linearGradient>
 
         <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#006dff" />
-          <stop offset="52%" stop-color="#28a8ff" />
-          <stop offset="100%" stop-color="#0045c8" />
+          <stop offset="0%" stop-color="#003cff" />
+          <stop offset="38%" stop-color="#00a8ff" />
+          <stop offset="68%" stop-color="#62d7ff" />
+          <stop offset="100%" stop-color="#0052db" />
+        </linearGradient>
+
+        <linearGradient id="edgeBlue" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#004cff" stop-opacity=".15" />
+          <stop offset="48%" stop-color="#5ee2ff" />
+          <stop offset="100%" stop-color="#006cff" stop-opacity=".2" />
+        </linearGradient>
+
+        <radialGradient id="coreHalo">
+          <stop offset="0%" stop-color="#20b9ff" stop-opacity=".3" />
+          <stop offset="55%" stop-color="#006cff" stop-opacity=".08" />
+          <stop offset="100%" stop-color="#006cff" stop-opacity="0" />
         </linearGradient>
 
         <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
@@ -133,13 +159,30 @@
         <rect width="1000" height="1000" fill="url(#background)" />
 
         <!-- ánh sáng nền giữa -->
-        <circle cx="500" cy="505" r="285" fill="#0b7cff" opacity=".08" />
-        <circle cx="500" cy="505" r="205" fill="#0b7cff" opacity=".08" />
+        <circle cx="500" cy="505" r="350" fill="url(#coreHalo)" />
+        <circle cx="500" cy="505" r="205" fill="#0b7cff" opacity=".07" />
+
+        <!-- quầng ấn ký ngoài -->
+        <g fill="none">
+          <circle cx="500" cy="505" r="414" stroke="#0b7cff" stroke-width="1" opacity=".18" />
+          <circle cx="500" cy="505" r="402" stroke="url(#edgeBlue)" stroke-width="5"
+                  stroke-dasharray="185 90 34 65" opacity=".8" filter="url(#softGlow)" />
+          <circle cx="500" cy="505" r="367" stroke="#7cddff" stroke-width="1"
+                  stroke-dasharray="2 13" opacity=".55" />
+        </g>
+
+        <g class="orbit-slow" fill="#75dcff">
+          <circle cx="500" cy="103" r="5" filter="url(#strongGlow)" />
+          <circle cx="902" cy="505" r="3.5" />
+          <circle cx="500" cy="907" r="3" />
+          <path d="M185 252 l18 -4 l-4 18 l-7 -7 Z" opacity=".85" />
+          <path d="M815 758 l-18 4 l4 -18 l7 7 Z" opacity=".85" />
+        </g>
 
         <!-- vòng tròn đồng tâm -->
         <g class="bg-pulse" fill="none" stroke-linecap="round">
-          <circle cx="500" cy="505" r="380" stroke="#0b7cff" stroke-width="2.2" opacity=".5" filter="url(#softGlow)" />
-          <circle cx="500" cy="505" r="292" stroke="#0b7cff" stroke-width="2.6" opacity=".75" />
+          <circle cx="500" cy="505" r="380" stroke="#0b7cff" stroke-width="2.2" opacity=".48" filter="url(#softGlow)" />
+          <circle cx="500" cy="505" r="292" stroke="url(#edgeBlue)" stroke-width="3" opacity=".8" />
           <circle cx="500" cy="505" r="222" stroke="#1c8cff" stroke-width="1.5" opacity=".45" />
         </g>
 
@@ -149,54 +192,54 @@
         </g>
 
         <!-- mảng glow xanh sau logo -->
-        <path d="M255 660 C340 390 645 310 765 625 C645 715 412 735 255 660Z"
-              fill="#007bff" opacity=".08" />
+        <path d="M220 680 C315 350 675 295 805 650 C650 750 365 755 220 680Z"
+              fill="#007bff" opacity=".09" />
 
         <!-- chữ AN chính, cố tình dựng bằng SVG path để có thể dùng thật trên web -->
         <g class="main-mark">
           <!-- A: nét trái bo cong -->
           <path d="
-            M165 660
-            C190 620 220 575 253 526
-            L373 350
-            C399 312 454 312 480 350
-            L650 660
-            L566 660
-            L426 420
-            C420 410 410 410 404 420
-            L260 632
-            C247 651 230 660 205 660
+            M155 675
+            C185 628 218 576 253 524
+            L372 348
+            C399 308 454 308 482 348
+            L653 675
+            L566 675
+            L425 418
+            C419 407 408 407 401 418
+            L258 638
+            C243 662 222 675 194 675
             Z"
             fill="url(#silver)" />
 
           <!-- lòng A -->
           <path d="
-            M337 604
-            L421 480
-            L505 604
+            M335 608
+            L420 478
+            L507 608
             Z"
             fill="#041229" />
 
           <!-- thanh ngang A màu xanh -->
           <path d="
-            M315 635
-            L505 635
-            L535 680
-            L285 680
+            M301 624
+            L514 624
+            L548 675
+            L268 675
             Z"
             fill="url(#blueGrad)"
             filter="url(#strongGlow)" />
 
           <!-- N: nét chéo xanh phía sau -->
           <path d="
-            M515 340
+            M509 335
             C560 340 588 358 612 396
             L738 590
             C747 604 759 612 777 612
             L777 340
             L840 340
-            L840 660
-            C840 681 822 700 800 700
+            L840 665
+            C840 689 822 708 798 708
             L765 700
             C720 700 693 682 668 644
             L543 450
@@ -208,19 +251,19 @@
 
           <!-- N: mặt bạc phía trước -->
           <path d="
-            M585 340
+            M580 335
             C630 340 655 358 679 396
             L790 570
             C798 583 808 590 820 590
             L820 340
             L875 340
-            L875 640
-            C875 675 853 700 817 700
-            L780 700
+            L875 645
+            C875 682 851 708 814 708
+            L777 708
             C736 700 712 681 686 643
             L576 474
-            L576 700
-            L514 700
+            L576 708
+            L509 708
             L514 392
             C514 360 538 340 585 340
             Z"
@@ -261,10 +304,63 @@
                 stroke-width="5"
                 opacity=".95"
                 filter="url(#strongGlow)" />
+
+          <!-- dải ký hiệu xuyên A-N, gọn và liền mạch -->
+          <path d="
+            M268 624
+            L472 624
+            C493 624 506 616 519 598
+            L570 525
+            L608 581
+            L572 632
+            C552 661 528 675 490 675
+            L268 675
+            Z"
+            fill="url(#blueGrad)"
+            filter="url(#strongGlow)" />
+
+          <!-- khe cắt nhỏ tạo chữ ký riêng tại điểm giao -->
+          <path d="
+            M519 598
+            L570 525
+            L585 548
+            L545 607
+            C537 619 528 625 515 628
+            Z"
+            fill="#dff7ff"
+            opacity=".88" />
+
+          <!-- nét sáng nối thị giác từ A sang đường chéo N -->
+          <path d="
+            M290 638
+            L472 638
+            C497 638 514 627 528 607
+            L570 548"
+            fill="none"
+            stroke="#7ce5ff"
+            stroke-width="4"
+            stroke-linecap="round"
+            opacity=".82"
+            filter="url(#softGlow)" />
+
+          <!-- các lát sáng kim loại tạo cảm giác chế tác -->
+          <path d="M389 348 C405 326 436 322 458 342 L472 365
+                   C445 350 416 350 389 365 Z"
+                fill="#ffffff" opacity=".72" />
+          <path d="M600 350 C630 355 648 372 666 400 L781 578"
+                fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"
+                opacity=".32" />
+          <path d="M286 674 L548 674" stroke="#78e2ff" stroke-width="3"
+                opacity=".9" filter="url(#strongGlow)" />
+          <path d="M198 675 L267 675 M608 675 L704 675 M777 708 L814 708"
+                fill="none" stroke="#ffffff" stroke-width="2.5"
+                stroke-linecap="round" opacity=".68" />
         </g>
 
         <!-- viền sáng dưới logo -->
-        <ellipse cx="508" cy="718" rx="310" ry="28" fill="#007bff" opacity=".12" />
+        <ellipse cx="508" cy="728" rx="326" ry="33" fill="#007bff" opacity=".12" />
+        <ellipse cx="508" cy="720" rx="220" ry="6" fill="#65d9ff" opacity=".24"
+                 filter="url(#softGlow)" />
       </g>
     </svg>
   </main>
